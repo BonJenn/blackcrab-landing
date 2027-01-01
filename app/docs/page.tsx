@@ -77,7 +77,7 @@ export default function DocsPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border rounded-xl overflow-hidden">
                 <RequirementCard
                   title="Released app"
-                  body="Blackcrab 0.4.10 runs on Apple-silicon Macs, 64-bit Windows and 64-bit Linux. A previous build remains available for Intel Macs. Complete the setup for the agent provider you choose."
+                  body="Blackcrab 0.4.11 runs on Apple-silicon Macs, 64-bit Windows and 64-bit Linux. A previous build remains available for Intel Macs. Complete the setup for the agent provider you choose."
                 />
                 <RequirementCard
                   title="Local development"
@@ -220,17 +220,17 @@ export default function DocsPage() {
                 </li>
                 <li>
                   Windows and Linux update themselves from 0.4.5 on. Windows
-                  users on 0.4.4 install 0.4.5 from the download page once. The
+                  users on 0.4.4 should install the current version manually. The
                   Windows installer is unsigned.
                 </li>
                 <li>
-                  Each update restarts your background service once.
-                  Agents that are working at that moment are stopped;
-                  conversations and settings are kept.
+                  Finish active work before updating. A service upgrade can stop
+                  running agents. Conversations and settings are kept. On Mac,
+                  0.4.11 reuses the background service from 0.4.10.
                 </li>
                 <li>
-                  Mac users on 0.4.2 or 0.4.3 must install 0.4.10 by hand: the
-                  update button inside those versions does not work. Download
+                  The update button in Mac versions 0.4.2 and 0.4.3 does not work.
+                  To install 0.4.11 manually, download
                   the DMG, quit Blackcrab and replace it in Applications. Your
                   conversations and settings are kept.
                 </li>
