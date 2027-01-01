@@ -25,6 +25,48 @@ export type ChangelogEntry = {
 
 export const blogPosts: BlogPost[] = [
 {
+  "slug": "blackcrab-0-4-11-mission-control",
+  "title": "Blackcrab 0.4.11 brings your agents into Mission Control",
+  "dek": "See who needs an answer, compare changes across worktrees and give each agent a crab of its own.",
+  "category": "Release notes",
+  "displayDate": "December 31, 2026",
+  "readTime": "2 min read",
+  "tags": [
+    "Release",
+    "Mission Control",
+    "Agents"
+  ],
+  "sections": [
+    {
+      "heading": "Start with the agents waiting on you",
+      "paragraphs": [
+        "Open Mission Control in the sidebar and choose Needs you. A question on your laptop and an approval request on a connected desktop show up together. Select either one to answer it in the original conversation.",
+        "Use Working to check progress, Review to find finished runs and Sleeping to see when snoozed threads will return. The Resources tab shows what a machine is using and lets you inspect an idle session."
+      ]
+    },
+    {
+      "heading": "Compare two approaches to the same issue",
+      "paragraphs": [
+        "In Issues, pick a Git project and paste a GitHub, Linear or Jira Cloud link. Blackcrab puts the issue in a draft you can edit before you send it.",
+        "To try the same prompt with different models, choose New comparison in Model Arena. In a new Git thread, Shift-click two or three models, choose a base branch and send the prompt. Each model gets its own worktree. Return to Arena to compare changed lines, test commands and overlapping edits before choosing where to continue."
+      ]
+    },
+    {
+      "heading": "Find a familiar face",
+      "paragraphs": [
+        "Click the crab beside a conversation title to pick an expression and shell color. Set a color for the project to group related threads, then give one agent another color if you want it to stand out. Your choices stay on that device.",
+        "Prefer the standard icons? Turn off Crab icons in Mission Control. Blackcrab remembers your choices."
+      ]
+    },
+    {
+      "heading": "Try Blackcrab Live on Mac",
+      "paragraphs": [
+        "On macOS 14 or later, open Blackcrab Live from the menu bar to preview a window you choose. Giving directions sends a snapshot to OpenAI using your own API key. API charges may apply. You review each proposed action before it runs."
+      ]
+    }
+  ]
+},
+{
   "slug": "blackcrab-0-4-10-subagent-panes",
   "title": "Blackcrab 0.4.10 lets you open subagents in panes",
   "dek": "Watch a child conversation beside its parent and follow incoming edits in IDE mode.",
@@ -787,6 +829,19 @@ export const blogPosts: BlogPost[] = [
 ];
 
 export const changelogEntries: ChangelogEntry[] = [
+{
+  "version": "v0.4.11",
+  "label": "Mission Control and customizable agent crabs",
+  "displayDate": "December 31, 2026",
+  "summary": "Find waiting agents across machines and compare worktrees from one place.",
+  "changes": [
+    "Filter connected threads by status, machine or project.",
+    "Compare up to three worktrees in Model Arena and check for overlapping edits.",
+    "Inspect resource usage and turn GitHub, Linear or Jira Cloud issues into drafts.",
+    "Choose from six crab expressions and eight shell colors, or keep the standard icons.",
+    "Preview a selected window with Blackcrab Live on macOS 14 or later."
+  ]
+},
 {
   "version": "v0.4.10",
   "label": "Open subagents in panes and follow live edits",
