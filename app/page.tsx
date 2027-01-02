@@ -1,477 +1,260 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "next/image";
+import {
+  ArrowDownToLine,
+  ArrowRight,
+  ArrowUpRight,
+  AudioLines,
+  Download,
+  Monitor,
+  Smartphone,
+  Terminal,
+} from "lucide-react";
 import { CollabIllustration } from "./CollabIllustration";
 import { DownloadLink } from "./DownloadLink";
 import { PhoneCarousel } from "./PhoneCarousel";
-import { Reveal } from "./Reveal";
-import { HeroScene, IdeScene, PaneScene, WindowsScene } from "./Scenes";
+import { IdeScene, PaneScene, WindowsScene } from "./Scenes";
 import {
   APP_REPO_URL,
   Footer,
   IOS_APP_URL,
   LINUX_DOWNLOAD_URL,
   MAC_DOWNLOAD_URL,
-  Nav,
   WINDOWS_DOWNLOAD_URL,
 } from "./site";
+import { Crab } from "./home/Crab";
+import { MacButton } from "./home/Download";
+import { HeroArt } from "./home/HeroArt";
+import { Mission } from "./home/Mission";
+import { Providers } from "./home/Providers";
+import { Showcase } from "./home/Showcase";
+import { Studio } from "./home/Studio";
+import { Voice } from "./home/Voice";
+import { Workspace } from "./home/Workspace";
+import s from "./home/Home.module.css";
 
-const providers: {
-  name: string;
-  maker: string;
-  note: string;
-  logo: string;
-  badge?: string;
-  strip?: boolean;
-  stripLabel?: string;
-}[] = [
-  { name: "Claude", logo: "claude", strip: true, maker: "Anthropic", note: "Claude models, including Claude Code." },
-  { name: "Codex", logo: "openai", strip: true, stripLabel: "OpenAI Codex", maker: "OpenAI", note: "GPT models through Codex." },
+const platforms = [
   {
-    name: "Gemini", logo: "gemini", strip: true,
-    maker: "Google",
-    note: "Through Antigravity. Sign in with a Google account, a Gemini API key or Vertex AI.",
+    name: "macOS",
+    platform: "macos",
+    type: "Apple silicon",
+    icon: Monitor,
+    href: MAC_DOWNLOAD_URL,
   },
   {
-    name: "Muse", logo: "muse", strip: true, stripLabel: "Meta Muse",
-    maker: "Meta",
-    note: "Meta’s Muse models through Muse Code, signed in with muse login.",
-  },
-  { name: "Grok", logo: "grok", strip: true, maker: "xAI", note: "Grok models through the Grok agent." },
-  { name: "Cursor", logo: "cursor", strip: true, maker: "Cursor", note: "Models from your Cursor account." },
-  {
-    name: "OpenCode", logo: "opencode", strip: true,
-    maker: "Open source",
-    note: "Point it at hosted models or models running on your machine.",
-  },
-  { name: "Pi", logo: "pi", maker: "Open source", note: "A lightweight coding agent you can enable." },
-  { name: "Kiro", logo: "kiro", maker: "Amazon", note: "Kiro’s agent.", badge: "Early access" },
-  {
-    name: "Local models", logo: "local",
-    maker: "On your machine",
-    note: "Run models locally through OpenCode, or any agent you add that speaks the Agent Client Protocol.",
+    name: "Windows",
+    platform: "windows",
+    type: "x64",
+    icon: Monitor,
+    href: WINDOWS_DOWNLOAD_URL,
   },
   {
-    name: "Any ACP agent", logo: "acp",
-    maker: "Agent Client Protocol",
-    note: "Add an agent from the ACP Registry, or run your own with a local command.",
+    name: "Linux",
+    platform: "linux",
+    type: "x64 · AppImage",
+    icon: Terminal,
+    href: LINUX_DOWNLOAD_URL,
   },
 ];
 
 export default function Home() {
   return (
-    <div className="landing">
-      <Nav />
-      <main id="content">
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <div>
-              <p className="eyebrow">A desktop workspace for coding agents</p>
-              <h1 id="hero-title">
-                Different models.
-                <br />
-                One place to work.
-              </h1>
-            </div>
-            <div className="hero-intro">
-              <p>
-                Pick your model. Pair a second
-                <br />
-                to review it. Open a pane.
-              </p>
-              <DownloadLink
-                href={MAC_DOWNLOAD_URL}
-                platform="macos"
-                className="button button-dark"
-              >
-                Download for Mac <Arrow down />
-              </DownloadLink>
-              <span className="download-note">
-                Mac, Windows &amp; Linux · Free &amp; open source
-              </span>
-            </div>
-          </div>
-          <div className="hero-workspace">
-            <figure className="shot-frame hero-shot">
-              <HeroScene />
-              <figcaption>
-                The Blackcrab workspace in chat mode.
-              </figcaption>
-            </figure>
-          </div>
-          <div className="hero-bottom">
-            <span>Less switching. More making.</span>
-            <a href="#features" aria-label="Explore Blackcrab features">
-              <Arrow down />
-            </a>
-          </div>
-        </section>
-
-        <section className="works-with" aria-label="Works with">
-          <p>Works with</p>
-          <ul>
-            {providers
-              .filter((provider) => provider.strip)
-              .map((provider) => (
-                <li key={provider.name}>
-                  <Image
-                    src={`/providers/${provider.logo}.svg`}
-                    alt=""
-                    width={22}
-                    height={22}
-                    unoptimized
-                  />
-                  <span>{provider.stripLabel ?? provider.name}</span>
-                </li>
-              ))}
-            <li className="works-with-more">
-              <span>and local models</span>
-            </li>
-          </ul>
-        </section>
-
-        <nav className="chapter-nav" aria-label="Explore features">
-          <a href="#collaboration">
-            <span>01</span> Collaboration <Arrow />
-          </a>
-          <a href="#models">
-            <span>02</span> Any model <Arrow />
-          </a>
-          <a href="#panes">
-            <span>03</span> Pane mode <Arrow />
-          </a>
-          <a href="#ide">
-            <span>04</span> IDE mode <Arrow />
-          </a>
-          <a href="#windows">
-            <span>05</span> Multi-window <Arrow />
-          </a>
-          <a href="#ios">
-            <span>06</span> iOS app <Arrow />
-          </a>
+    <div className={s.home}>
+      <header className={s.nav}>
+        <a className="skip-link" href="#content">
+          Skip to content
+        </a>
+        <Link href="/" aria-label="Blackcrab home" className={s.brand}>
+          <Image src="/blackcrab_logo.png" width={35} height={32} alt="" />
+          blackcrab
+        </Link>
+        <nav aria-label="Main navigation">
+          <a href="#features">Features</a>
+          <a href="#ios">Mobile</a>
+          <Link href="/docs">Docs</Link>
+          <Link href="/changelog">Changelog</Link>
         </nav>
-
-        <div id="features" className="features">
-          <Reveal>
-            <section
-              id="collaboration"
-              className="shot-section"
-              aria-labelledby="collaboration-title"
+        <a href="#download" className={s.navDownload}>
+          Download <ArrowDownToLine size={16} strokeWidth={2.3} />
+        </a>
+      </header>
+      <Showcase>
+        <main id="content">
+          <section className={s.hero} aria-labelledby="intro">
+            <HeroArt />
+            <Link
+              className={s.news}
+              href="/blog/blackcrab-0-4-12-subagents-and-voice"
             >
-              <div className="shot-head">
-                <div className="feature-copy">
-                  <p className="eyebrow">01 / Model collaboration</p>
-                  <h2 id="collaboration-title">
-                    Let one model
-                    <br />
-                    check another.
-                  </h2>
-                  <p>
-                    Click the plus beside the model picker and choose a partner.
-                    The lead model does the work, the partner reviews it, and
-                    the lead resolves what the review found. All three passes
-                    happen in the same conversation, with no copying between
-                    tools.
-                  </p>
-                  <p className="fine-print">
-                    The reviewer is told not to edit. It runs under the same
-                    permission mode as the rest of the conversation.
-                  </p>
-                </div>
-                <div className="pairings">
-                  <p className="pairings-label">Try pairings like</p>
-                  <ul>
-                    <li>
-                      <span>Claude</span> leads <i aria-hidden="true">·</i>{" "}
-                      <span>Gemini</span> reviews
-                    </li>
-                    <li>
-                      <span>Codex</span> leads <i aria-hidden="true">·</i>{" "}
-                      <span>Muse</span> reviews
-                    </li>
-                    <li>
-                      <span>Your hosted model</span> leads{" "}
-                      <i aria-hidden="true">·</i> <span>a local model</span>{" "}
-                      reviews
-                    </li>
-                  </ul>
-                  <p className="fine-print">
-                    Available pairings depend on the providers you have set up.
-                  </p>
-                </div>
-              </div>
-              <CollabIllustration />
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section
-              id="models"
-              className="shot-section"
-              aria-labelledby="models-title"
-            >
-              <div className="shot-head">
-                <div className="feature-copy">
-                  <p className="eyebrow">02 / Any model</p>
-                  <h2 id="models-title">
-                    Claude, Gemini,
-                    <br />
-                    Muse, or your own.
-                  </h2>
-                  <p>
-                    Choose a provider and model for each thread, and mix them in
-                    one workspace. Use hosted models from Anthropic, OpenAI,
-                    Google, Meta and xAI, or run models on your own machine.
-                  </p>
-                </div>
-                <p className="providers-note">
-                  Each provider is a separate tool that you set up and sign in
-                  to on your computer. Usage, billing and terms stay with the
-                  provider. Names and logos belong to their owners and show
-                  compatibility only.
-                </p>
-              </div>
-              <ul className="providers" aria-label="Supported providers">
-                {providers.map((provider) => (
-                  <li key={provider.name} className="provider-card">
-                    <div className="provider-top">
-                      <span className="provider-logo">
-                        <Image
-                          src={`/providers/${provider.logo}.svg`}
-                          alt=""
-                          width={26}
-                          height={26}
-                          unoptimized
-                        />
-                      </span>
-                      <strong>{provider.name}</strong>
-                      {provider.badge ? (
-                        <span className="provider-badge">{provider.badge}</span>
-                      ) : null}
-                    </div>
-                    <span className="provider-maker">{provider.maker}</span>
-                    <p>{provider.note}</p>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section
-              id="panes"
-              className="shot-section shot-tinted"
-              aria-labelledby="panes-title"
-            >
-              <div className="shot-head">
-                <div className="feature-copy">
-                  <p className="eyebrow">03 / Pane mode</p>
-                  <h2 id="panes-title">
-                    Make room
-                    <br />
-                    for both.
-                  </h2>
-                  <p>
-                    Keep separate threads side by side. Follow one task while
-                    another runs, each with its own conversation, composer and
-                    model. Git, terminals and approvals are right there when you
-                    need them.
-                  </p>
-                </div>
-              </div>
-              <figure className="shot-frame">
-                <PaneScene />
-                <figcaption>
-                  Three panes, three models.
-                </figcaption>
-              </figure>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section
-              id="ide"
-              className="shot-section"
-              aria-labelledby="ide-title"
-            >
-              <div className="shot-head">
-                <div className="feature-copy">
-                  <p className="eyebrow">04 / IDE mode</p>
-                  <h2 id="ide-title">
-                    Code beside
-                    <br />
-                    the conversation.
-                  </h2>
-                  <p>
-                    IDE mode opens a file tree and editor next to the chat. It
-                    follows the files your agent changes and refreshes them from
-                    disk. Switch back to chat mode with one click.
-                  </p>
-                </div>
-                <ul className="ios-points">
-                  <li>Edit and save without leaving the thread</li>
-                  <li>Saves are refused if the file changed on disk</li>
-                  <li>A recovery copy keeps the previous contents</li>
-                  <li>Select lines to attach them to your next message</li>
-                </ul>
-              </div>
-              <figure className="shot-frame">
-                <IdeScene />
-                <figcaption>
-                  IDE mode. The code panel sits beside the conversation.
-                </figcaption>
-              </figure>
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section
-              id="windows"
-              className="shot-section"
-              aria-labelledby="windows-title"
-            >
-              <div className="shot-head">
-                <div className="feature-copy">
-                  <p className="eyebrow">05 / Multi-window</p>
-                  <h2 id="windows-title">
-                    More desk.
-                    <br />
-                    More windows.
-                  </h2>
-                  <p>
-                    Open more than one window and spread your threads across
-                    your displays. Windows share the same workspace and
-                    background service, so every conversation stays in sync.
-                  </p>
-                </div>
-              </div>
-              <WindowsScene />
-            </section>
-          </Reveal>
-
-          <Reveal>
-            <section
-              id="ios"
-              className="shot-section"
-              aria-labelledby="ios-title"
-            >
-              <div className="shot-head">
-                <div className="feature-copy">
-                  <p className="eyebrow">
-                    06 / iOS app <span className="beta-label">Android coming soon</span>
-                  </p>
-                  <h2 id="ios-title">
-                    Your agents,
-                    <br />
-                    in your pocket.
-                  </h2>
-                  <p>
-                    Blackcrab for iPhone and iPad is on the App Store. Watch your
-                    agent threads, answer questions, approve changes and review
-                    diffs from wherever you are. Your code and provider accounts
-                    stay on your computer.
-                  </p>
-                  <AppStoreBadge />
-                  <p className="fine-print">
-                    Android is coming soon. Free local and self-hosted
-                    software; paid Blackcrab-hosted remote access is planned.{" "}
-                    <Link href="/docs#mobile">About the iOS app</Link>
-                  </p>
-                </div>
-                <ul className="ios-points">
-                  <li>See every thread across your projects, live</li>
-                  <li>Approve or decline commands and file changes</li>
-                  <li>Review diffs, terminal output and pull requests</li>
-                  <li>Get notified when an agent finishes or needs you</li>
-                </ul>
-              </div>
-              <figure className="ios-stage">
-                <PhoneCarousel />
-                <figcaption>
-                  Screenshots from the iPhone app, using demo projects.
-                </figcaption>
-              </figure>
-            </section>
-          </Reveal>
-        </div>
-
-        <Reveal>
-          <section
-            id="download"
-            className="download-section"
-            aria-labelledby="download-title"
-          >
-            <div>
-              <p className="eyebrow">Yours to work with.</p>
-              <h2 id="download-title">Start something.</h2>
-            </div>
-            <div className="download-actions">
-              <DownloadLink
-                href={MAC_DOWNLOAD_URL}
-                platform="macos"
-                className="button button-dark"
-              >
-                Download for Mac <Arrow down />
-              </DownloadLink>
-              <p>v0.4.11 · Apple silicon</p>
-            </div>
-            <div className="download-alternatives">
-              <span>Other platforms</span>
-              <DownloadLink href={WINDOWS_DOWNLOAD_URL} platform="windows">
-                Windows <span>v0.4.11</span>
-              </DownloadLink>
-              <DownloadLink href={LINUX_DOWNLOAD_URL} platform="linux">
-                Linux <span>v0.4.11</span>
-              </DownloadLink>
-              <AppStoreBadge small />
-              <span className="platform-soon">
-                Android <span>Coming soon</span>
+              <span>v0.4.12</span> Animated crabs &amp; voice{" "}
+              <ArrowRight size={14} />
+            </Link>
+            <h1 id="intro">
+              Your coding agents,
+              <br />
+              all in{" "}
+              <span>
+                one place.
+                <svg
+                  viewBox="0 0 400 24"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 19C82 2 256-2 396 14C399 14 400 19 395 19C268 10 136 9 6 24C0 25-1 20 4 19Z"
+                    fill="currentColor"
+                  />
+                </svg>
               </span>
-              <Link href="/releases">
-                All releases <Arrow />
-              </Link>
-              <a href={APP_REPO_URL}>
-                View source <Arrow />
+            </h1>
+            <p>
+              Run Claude, Codex, and Gemini side by side. Give each agent a
+              crab, talk through changes, and review code from your phone.
+            </p>
+            <div className={s.actions}>
+              <MacButton
+                mac={MAC_DOWNLOAD_URL}
+                windows={WINDOWS_DOWNLOAD_URL}
+                linux={LINUX_DOWNLOAD_URL}
+                ios={IOS_APP_URL}
+              />
+              <a className={s.github} href={APP_REPO_URL}>
+                <svg
+                  viewBox="0 0 16 16"
+                  width="20"
+                  height="20"
+                  aria-hidden="true"
+                  fill="currentColor"
+                >
+                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.5 7.5 0 0 1 8 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
+                </svg>
+                View on GitHub
               </a>
             </div>
+            <small>
+              Free &amp; open source <i>·</i> macOS, Windows &amp; Linux
+            </small>
           </section>
-        </Reveal>
-      </main>
+
+          <Mission />
+          <Providers />
+          <section id="crabs" tabIndex={-1} className={s.feature}>
+            <div className={s.copy}>
+              <span className={s.label}>
+                <span className={s.mascot}>
+                  <Crab color="Coral" face="Wink" />
+                </span>{" "}
+                Agent crabs
+              </span>
+              <h2>Who’s doing what?</h2>
+              <p>
+                Give a project its own color or pick a face for each agent. A
+                working crab dances, a thinking one tilts, and an idle one
+                drifts off to sleep.
+              </p>
+              <p>
+                Mission Control groups active subagents under the conversation
+                that started them, even across computers. Click a crab to follow
+                its work.
+              </p>
+              <Link href="/docs#crabs">
+                Customize your crabs <ArrowRight size={16} />
+              </Link>
+            </div>
+            <Studio />
+          </section>
+          <section id="voice" className={s.feature}>
+            <div className={s.copy}>
+              <span className={s.label}>
+                <AudioLines size={19} /> Desktop voice
+              </span>
+              <h2>Talk it through.</h2>
+              <p>
+                Dictate a prompt, check the draft and send it. Have Blackcrab
+                read the answer aloud while you stay focused on the code.
+              </p>
+              <p>
+                On Mac, Blackcrab Live can guide you through a window you share.
+                You approve each action. Window guidance requires your own
+                OpenAI key and may incur charges.
+              </p>
+              <Link href="/docs#voice">
+                Set up voice <ArrowRight size={16} />
+              </Link>
+            </div>
+            <Voice />
+          </section>
+          <Workspace
+            scenes={[
+              <PaneScene key="panes" />,
+              <IdeScene key="ide" />,
+              <CollabIllustration key="pairing" />,
+              <WindowsScene key="windows" />,
+            ]}
+          />
+          <section id="ios" className={s.feature}>
+            <div className={s.copy}>
+              <span className={s.label}>
+                <Smartphone size={18} /> iPhone &amp; iPad
+              </span>
+              <h2>Step away from your desk.</h2>
+              <p>
+                Check a diff, answer a question or approve the next command from
+                your phone. Your code and provider accounts stay on your
+                computer.
+              </p>
+              <a
+                href={IOS_APP_URL}
+                aria-label="Download Blackcrab on the App Store"
+              >
+                <Image
+                  src="/badges/download-on-the-app-store.svg"
+                  alt="Download on the App Store"
+                  width={147}
+                  height={49}
+                  unoptimized
+                />
+              </a>
+              <small>
+                Android coming soon.{" "}
+                <Link href="/docs#mobile">
+                  How remote access works <ArrowUpRight size={13} />
+                </Link>
+              </small>
+            </div>
+            <div className={s.phones}>
+              <PhoneCarousel />
+            </div>
+          </section>
+          <section id="download" className={s.download}>
+            <span>
+              <Crab color="Violet" face="Starry" pose="Working" />
+            </span>
+            <h2>Get Blackcrab.</h2>
+            <p>Free and open source. Bring your own provider accounts.</p>
+            <div>
+              {platforms.map(({ name, platform, type, href, icon: Icon }) => (
+                <DownloadLink key={platform} href={href} platform={platform}>
+                  <Icon size={23} />
+                  <span>
+                    {name}
+                    <small>v0.4.12 · {type}</small>
+                  </span>
+                  <Download size={18} />
+                </DownloadLink>
+              ))}
+            </div>
+            <a href={IOS_APP_URL}>
+              iPhone &amp; iPad <ArrowUpRight size={15} />
+            </a>
+            <Link href="/releases">
+              All releases <ArrowRight size={15} />
+            </Link>
+          </section>
+        </main>
+      </Showcase>
       <Footer />
     </div>
-  );
-}
-
-function AppStoreBadge({ small = false }: { small?: boolean }) {
-  return (
-    <a
-      className={small ? "app-store-badge app-store-badge-small" : "app-store-badge"}
-      href={IOS_APP_URL}
-      aria-label="Download Blackcrab on the App Store"
-    >
-      <img
-        src="/badges/download-on-the-app-store.svg"
-        alt="Download on the App Store"
-        width="120"
-        height="40"
-      />
-    </a>
-  );
-}
-
-function Arrow({ down = false }: { down?: boolean }) {
-  return (
-    <svg
-      className="arrow"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      aria-hidden="true"
-      style={down ? { transform: "rotate(90deg)" } : undefined}
-    >
-      <path d="M4 12h15M13 5l7 7-7 7" />
-    </svg>
   );
 }

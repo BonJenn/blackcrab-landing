@@ -25,6 +25,49 @@ export type ChangelogEntry = {
 
 export const blogPosts: BlogPost[] = [
 {
+  "slug": "blackcrab-0-4-12-subagents-and-voice",
+  "title": "Blackcrab 0.4.12 gives your crabs some moves",
+  "dek": "Follow a dancing crab into a subagent’s conversation, dictate your next prompt and hear the answer while you keep working.",
+  "category": "Release notes",
+  "displayDate": "January 2, 2027",
+  "readTime": "2 min read",
+  "tags": [
+    "Desktop",
+    "Subagents",
+    "Voice"
+  ],
+  "sections": [
+    {
+      "heading": "See who’s running the tests",
+      "paragraphs": [
+        "Say you ask an agent on your laptop to fix a bug. It sends a subagent on your desktop to run the tests. Open Mission Control and you’ll see that subagent under the conversation that started the job. Click its crab to see the test output.",
+        "Mission Control now opens on Subagents. Filter by the computer doing the work or search for a project, task or branch. A subagent leaves the list when it finishes. Open Inbox for your main conversations, questions and approvals."
+      ]
+    },
+    {
+      "heading": "Give the test runner a coral shell",
+      "paragraphs": [
+        "Each crab dances while it works, tilts while it waits, relaxes when it finishes and dozes off when idle. A crab that needs an answer holds still. The animations follow your system’s Reduce Motion setting.",
+        "Click the crab beside a conversation title. Choose Project default and pick Mint for the whole project. Then open the test runner’s crab, choose This agent and pick Coral. Your choices stay on this device."
+      ]
+    },
+    {
+      "heading": "Ask for a summary out loud",
+      "paragraphs": [
+        "Click the microphone beside Send and choose which computer should transcribe your voice. Try asking “Which tests failed, and what do they have in common?” Review the draft before you send it.",
+        "Hover over a reply and click its speaker to hear it once. To hear new answers as they arrive, turn on the speaker beside the microphone. Blackcrab uses a voice on your device and skips code blocks."
+      ]
+    },
+    {
+      "heading": "Talk through a window on Mac",
+      "paragraphs": [
+        "On macOS 14 or later, open Blackcrab Live from the menu bar waveform. Turn on Read aloud and Hands-free together. Live pauses the microphone while it answers, then listens again.",
+        "Hands-free sends a direction after you pause. Each direction shares a snapshot of the selected window with OpenAI using your own API key. Charges may apply. You still approve each action before it runs."
+      ]
+    }
+  ]
+},
+{
   "slug": "blackcrab-0-4-11-mission-control",
   "title": "Blackcrab 0.4.11 brings your agents into Mission Control",
   "dek": "See who needs an answer, compare changes across worktrees and give each agent a crab of its own.",
@@ -830,6 +873,19 @@ export const blogPosts: BlogPost[] = [
 
 export const changelogEntries: ChangelogEntry[] = [
 {
+  "version": "v0.4.12",
+  "label": "Animated crabs and spoken replies",
+  "displayDate": "January 2, 2027",
+  "summary": "Mission Control now opens on active subagents across your connected computers.",
+  "changes": [
+    "See subagents grouped by parent conversation. Click a crab to open its thread.",
+    "Watch crabs dance, think, relax and sleep as their work changes.",
+    "Set up dictation from the microphone beside Send and review your draft before sending.",
+    "Listen to one reply or turn on automatic reading for the open conversation.",
+    "Use Hands-free and Read aloud together in Blackcrab Live on macOS 14 or later."
+  ]
+},
+{
   "version": "v0.4.11",
   "label": "Mission Control and customizable agent crabs",
   "displayDate": "December 31, 2026",
@@ -1068,9 +1124,9 @@ export const changelogEntries: ChangelogEntry[] = [
     label: "In progress",
     displayDate: "Planned",
     summary:
-      "Near-term work is focused on shipping Blackcrab Remote to the app stores and tightening the first-run experience.",
+      "Blackcrab is on the App Store for iPhone and iPad. Android support and improvements to setup are planned.",
     changes: [
-      "Blackcrab Remote on TestFlight, then the App Store and Google Play.",
+      "Blackcrab Remote for Android.",
       "Clearer setup checks for Claude Code installation and authentication.",
       "More practical devlog posts from building the desktop and mobile workflow.",
     ],
