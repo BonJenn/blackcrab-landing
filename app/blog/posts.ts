@@ -27,8 +27,8 @@ export const blogPosts: BlogPost[] = [
 {
   "slug": "blackcrab-0-4-12-subagents-and-voice",
   "title": "Blackcrab 0.4.12 gives your crabs some moves",
-  "dek": "Follow a dancing crab into a subagent’s conversation, dictate your next prompt and hear the answer while you keep working.",
-  "category": "Release notes",
+  "dek": "Coming in the next desktop update. Follow a dancing crab into a subagent’s conversation, dictate your next prompt and hear the answer while you keep working.",
+  "category": "Feature preview",
   "displayDate": "January 2, 2027",
   "readTime": "2 min read",
   "tags": [
@@ -873,10 +873,10 @@ export const blogPosts: BlogPost[] = [
 
 export const changelogEntries: ChangelogEntry[] = [
 {
-  "version": "v0.4.12",
+  "version": "Coming in v0.4.12",
   "label": "Animated crabs and spoken replies",
-  "displayDate": "January 2, 2027",
-  "summary": "Mission Control now opens on active subagents across your connected computers.",
+  "displayDate": "Preview",
+  "summary": "Mission Control will open on active subagents across your connected computers.",
   "changes": [
     "See subagents grouped by parent conversation. Click a crab to open its thread.",
     "Watch crabs dance, think, relax and sleep as their work changes.",

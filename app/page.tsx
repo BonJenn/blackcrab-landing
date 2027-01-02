@@ -86,7 +86,7 @@ export default function Home() {
               className={s.news}
               href="/blog/blackcrab-0-4-12-subagents-and-voice"
             >
-              <span>v0.4.12</span> Animated crabs &amp; voice{" "}
+              <span>Preview</span> Crabs &amp; voice in 0.4.12{" "}
               <ArrowRight size={14} />
             </Link>
             <h1 id="intro">
@@ -145,7 +145,7 @@ export default function Home() {
                 <span className={s.mascot}>
                   <Crab color="Coral" face="Wink" />
                 </span>{" "}
-                Agent crabs
+                Agent crabs · 0.4.12 preview
               </span>
               <h2>Who’s doing what?</h2>
               <p>
@@ -167,7 +167,7 @@ export default function Home() {
           <section id="voice" className={s.feature}>
             <div className={s.copy}>
               <span className={s.label}>
-                <AudioLines size={19} /> Desktop voice
+                <AudioLines size={19} /> Desktop voice · 0.4.12 preview
               </span>
               <h2>Talk it through.</h2>
               <p>
@@ -180,7 +180,7 @@ export default function Home() {
                 OpenAI key and may incur charges.
               </p>
               <Link href="/docs#voice">
-                Set up voice <ArrowRight size={16} />
+                Explore voice <ArrowRight size={16} />
               </Link>
             </div>
             <Voice />
@@ -239,7 +239,7 @@ export default function Home() {
                   <Icon size={23} />
                   <span>
                     {name}
-                    <small>v0.4.12 · {type}</small>
+                    <small>v0.4.11 · {type}</small>
                   </span>
                   <Download size={18} />
                 </DownloadLink>
