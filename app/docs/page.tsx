@@ -76,7 +76,7 @@ export default function DocsPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border rounded-xl overflow-hidden">
                 <RequirementCard
                   title="Released app"
-                  body="Blackcrab 0.4.11 runs on Apple silicon Macs, Windows x64 and Linux x64. An older build is available for Intel Macs."
+                  body="Blackcrab 0.4.12 runs on Apple silicon Macs, Windows x64 and Linux x64. An older build is available for Intel Macs."
                 />
                 <RequirementCard
                   title="Local development"
@@ -116,7 +116,7 @@ export default function DocsPage() {
                   will be there when you turn them back on.
                 </p>
                 <div>
-                  <h3 className="mb-2 font-medium">Follow delegated work · 0.4.12 preview</h3>
+                  <h3 className="mb-2 font-medium">Follow delegated work</h3>
                   <p className="text-muted leading-relaxed">
                     Open <strong>Mission Control → Subagents</strong> in the sidebar.
                     Active subagents appear under their parent conversations.
@@ -137,7 +137,7 @@ export default function DocsPage() {
               </div>
             </DocSection>
 
-            <DocSection id="voice" number="04" title="Voice on desktop · 0.4.12 preview">
+            <DocSection id="voice" number="04" title="Voice on desktop">
               <div className="space-y-5">
                 <div>
                   <h3 className="mb-2 font-medium">Dictate a message</h3>
@@ -329,7 +329,7 @@ export default function DocsPage() {
                 </li>
                 <li>
                   The update button in Mac versions 0.4.2 and 0.4.3 does not work.
-                  To install 0.4.11 manually, download
+                  To install 0.4.12 manually, download
                   the DMG, quit Blackcrab and replace it in Applications. Your
                   conversations and settings are kept.
                 </li>
