@@ -270,7 +270,7 @@ export function Mission() {
       </div>
       <figcaption>
         <span>
-          <strong>Mission Control preview</strong> ·{" "}
+          <strong>Mission Control demo</strong> ·{" "}
           {active
             ? "Go back to see the other agents."
             : "Pick a crab to open its thread."}

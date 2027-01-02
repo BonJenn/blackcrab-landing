@@ -35,7 +35,7 @@ const geistMono = localFont({
 export const metadata: Metadata = {
   title: "Blackcrab — Your coding agents, all in one place",
   description:
-    "Run Claude, Codex, Gemini and more in one open-source desktop workspace. Review code from iPhone or iPad and preview the new subagent and voice features in 0.4.12.",
+    "Run Claude, Codex, Gemini and more in one open-source desktop workspace. Follow subagents in Mission Control, dictate prompts and review code from iPhone or iPad.",
 };
 
 export default function RootLayout({
