@@ -1,5 +1,6 @@
 "use client";
 
+import { useShowcase } from "./home/Showcase";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 
@@ -32,6 +33,7 @@ const phones = [
  * visible, pauses on hover or focus, and stays still for reduced motion.
  */
 export function PhoneCarousel() {
+  const { paused: allPaused } = useShowcase();
   const [active, setActive] = useState(1);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -59,13 +61,13 @@ export function PhoneCarousel() {
   }, []);
 
   useEffect(() => {
-    if (still || paused || !visible) return;
+    if (still || allPaused || paused || !visible) return;
     const timer = window.setInterval(
       () => setActive((current) => (current + 1) % phones.length),
       2800,
     );
     return () => window.clearInterval(timer);
-  }, [still, paused, visible]);
+  }, [still, allPaused, paused, visible]);
 
   const count = phones.length;
   return (
@@ -78,7 +80,11 @@ export function PhoneCarousel() {
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
     >
-      <div className="phones-track" role="group" aria-label="iPhone screenshots">
+      <div
+        className="phones-track"
+        role="group"
+        aria-label="iPhone screenshots"
+      >
         {phones.map((phone, index) => {
           // -2..1 relative to the focused phone, wrapping around.
           const offset = ((index - active + 2 + count * 2) % count) - 2;

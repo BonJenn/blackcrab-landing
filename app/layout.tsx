@@ -33,9 +33,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Blackcrab — Different models. One place to work.",
+  title: "Blackcrab — Your coding agents, all in one place",
   description:
-    "Choose your models, pair a second model to review the first, work in parallel panes, open an IDE beside the conversation, and use multiple windows. Free, open-source software for Mac, Windows and Linux. iPhone and iPad app coming soon.",
+    "Run Claude, Codex, Gemini and more in one open-source desktop workspace. Review code from iPhone or iPad and preview the new subagent and voice features in 0.4.12.",
 };
 
 export default function RootLayout({

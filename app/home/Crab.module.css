@@ -1,0 +1,65 @@
+.crab {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  transform-origin: center 80%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .crab[data-pose="Working"] {
+    animation: dance 1.95s ease-in-out infinite;
+  }
+  .crab[data-pose="Working"] .claw {
+    transform-origin: 12px 30px;
+    animation: wave 1.95s ease-in-out infinite;
+  }
+  .crab[data-pose="Thinking"] {
+    animation: ponder 3.5s ease-in-out infinite;
+  }
+  .crab[data-pose="Sleeping"] {
+    animation: snooze 3s ease-in-out infinite;
+  }
+  .crab[data-pose="Done"] {
+    animation: snooze 700ms ease-in-out;
+  }
+}
+@keyframes dance {
+  0%,
+  46%,
+  92%,
+  100% {
+    transform: none;
+  }
+  23% {
+    transform: translate(-3%, -6%) rotate(-6deg);
+  }
+  69% {
+    transform: translate(3%, -6%) rotate(6deg);
+  }
+}
+@keyframes wave {
+  0%,
+  46%,
+  92%,
+  100% {
+    transform: none;
+  }
+  23%,
+  69% {
+    transform: rotate(-9deg);
+  }
+}
+@keyframes ponder {
+  0%,
+  65%,
+  100% {
+    transform: none;
+  }
+  32% {
+    transform: translateY(-4%) rotate(9deg);
+  }
+}
+@keyframes snooze {
+  50% {
+    transform: translateY(3%) scale(1.03, 0.94);
+  }
+}

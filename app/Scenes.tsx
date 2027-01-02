@@ -9,59 +9,6 @@ import { Stage } from "./Motion";
  * captured from a live session.
  */
 
-const HERO_ALT =
-  "Blackcrab's workspace in chat mode: a project sidebar, an agent conversation with tool activity, a model picker and a Git changes summary";
-
-export function HeroScene() {
-  return (
-    <Stage className="scene-hero">
-      <Image
-        src="/screenshots/chat-mode-v2.png"
-        alt={HERO_ALT}
-        width={2000}
-        height={1129}
-        sizes="(max-width: 1200px) 92vw, 1100px"
-        priority
-      />
-      <div className="fx" aria-hidden="true">
-        <span className="hero-row" />
-        <span className="hero-stop" />
-        <div className="tick-stack">
-          <div className="tick tick-1">
-            <span className="tick-dot tick-claude" />
-            <span className="tick-text">
-              <b>Claude</b> Editing src/upload.ts
-            </span>
-            <em>
-              <u>+24</u> <s>−3</s>
-            </em>
-            <i className="tick-bar" />
-          </div>
-          <div className="tick tick-2">
-            <span className="tick-dot tick-gemini" />
-            <span className="tick-text">
-              <b>Gemini</b> Reviewing the diff
-            </span>
-            <em>2 notes</em>
-            <i className="tick-bar" />
-          </div>
-          <div className="tick tick-3">
-            <span className="tick-dot tick-codex" />
-            <span className="tick-text">
-              <b>Codex</b> Running npm test
-            </span>
-            <em>
-              <u>12 passed</u>
-            </em>
-            <i className="tick-bar" />
-          </div>
-        </div>
-        <span className="scene-sheen" />
-      </div>
-    </Stage>
-  );
-}
-
 /** One pane at the screenshot's pane-mode layout, shown as a clipped layer. */
 function PaneLayer({
   className,

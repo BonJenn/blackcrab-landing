@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   DISCUSSIONS_URL,
   Footer,
+  IOS_APP_URL,
   ISSUES_URL,
   Nav,
   PRIVACY_POLICY_URL,
@@ -13,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Blackcrab Documentation",
   description:
-    "Setup, requirements, privacy, security, troubleshooting, and limitations for Blackcrab.",
+    "Set up Blackcrab, customize your crabs, follow subagents, use voice controls and troubleshoot your workspace.",
 };
 
 export default function DocsPage() {
@@ -27,14 +28,13 @@ export default function DocsPage() {
               Documentation
             </span>
             <h1 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight">
-              Setup, trust, and support notes.
+              Using Blackcrab
             </h1>
             <p className="mt-4 text-muted leading-relaxed">
-              The short version of what you need before downloading Blackcrab
-              and what to check if the workspace or background service does not
-              start cleanly.
+              Start a conversation, find your agents and get help with the
+              desktop workspace.
             </p>
-            <nav className="mt-6 hidden lg:grid gap-2 text-sm text-muted">
+            <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted lg:grid">
               {docLinks.map(([label, href]) => (
                 <a key={href} href={href} className="hover:text-foreground transition">
                   {label}
@@ -48,9 +48,8 @@ export default function DocsPage() {
               <ol className="space-y-4 text-muted leading-relaxed list-decimal pl-5">
                 <li>
                   Download the installer for your computer and open Blackcrab.
-                  On a Mac, move it to Applications first. On Windows, the
-                  installer is not yet code-signed: if you see &ldquo;Windows
-                  protected your PC&rdquo;, choose More info, then Run anyway.
+                  On a Mac, move it to Applications first. Windows may show a
+                  warning because the installer is unsigned.
                 </li>
                 <li>
                   Blackcrab prepares the background service and opens the new
@@ -77,7 +76,7 @@ export default function DocsPage() {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border rounded-xl overflow-hidden">
                 <RequirementCard
                   title="Released app"
-                  body="Blackcrab 0.4.11 runs on Apple-silicon Macs, 64-bit Windows and 64-bit Linux. A previous build remains available for Intel Macs. Complete the setup for the agent provider you choose."
+                  body="Blackcrab 0.4.11 runs on Apple silicon Macs, Windows x64 and Linux x64. An older build is available for Intel Macs."
                 />
                 <RequirementCard
                   title="Local development"
@@ -90,12 +89,113 @@ export default function DocsPage() {
               </div>
             </DocSection>
 
-            <DocSection id="privacy-security" number="03" title="Privacy and security">
+            <DocSection id="crabs" number="03" title="Crabs and subagents">
+              <div className="space-y-5">
+                <div>
+                  <h3 className="mb-2 font-medium">Change a crab’s color</h3>
+                  <ol className="list-decimal space-y-2 pl-5 text-muted leading-relaxed">
+                    <li>
+                      Click the crab beside a conversation title, or right-click
+                      a thread in the sidebar and choose <strong>Customize crab</strong>.
+                    </li>
+                    <li>
+                      Under <strong>Shell color</strong>, choose <strong>This agent</strong>{" "}
+                      for one thread or <strong>Project default</strong> for the
+                      whole project. Threads with their own colors keep them.
+                    </li>
+                    <li>
+                      Pick a color and an expression, then click <strong>Done</strong>.
+                      The expression belongs to that thread. Your choices stay on this device.
+                    </li>
+                  </ol>
+                </div>
+                <p className="text-muted leading-relaxed">
+                  To match the project again, select <strong>This agent</strong> and
+                  click <strong>Use project color</strong>. For standard icons, turn
+                  off <strong>Crab icons</strong> in Mission Control. Your choices
+                  will be there when you turn them back on.
+                </p>
+                <div>
+                  <h3 className="mb-2 font-medium">Follow delegated work · 0.4.12 preview</h3>
+                  <p className="text-muted leading-relaxed">
+                    Open <strong>Mission Control → Subagents</strong> in the sidebar.
+                    Active subagents appear under their parent conversations.
+                    Search for a project, branch or task, or filter by the computer
+                    running the subagent. Click its crab to open the thread.
+                  </p>
+                  <p className="mt-3 text-muted leading-relaxed">
+                    Only visible subagent threads on connected computers appear here.
+                    Finished runs leave the list. Open <strong>Inbox</strong> to
+                    find main conversations and requests for approval.
+                  </p>
+                </div>
+                <p className="text-muted leading-relaxed">
+                  Working crabs dance, waiting crabs tilt and idle crabs sleep.
+                  If a crab needs your input, it holds still. To pause the
+                  animations, turn on Reduce Motion in your system settings.
+                </p>
+              </div>
+            </DocSection>
+
+            <DocSection id="voice" number="04" title="Voice on desktop · 0.4.12 preview">
+              <div className="space-y-5">
+                <div>
+                  <h3 className="mb-2 font-medium">Dictate a message</h3>
+                  <ol className="list-decimal space-y-2 pl-5 text-muted leading-relaxed">
+                    <li>
+                      Open <strong>Settings → Voice → Send microphone audio to</strong>.
+                      Choose the computer that should transcribe your audio. This
+                      applies even when your conversation runs on another computer.
+                      Select <strong>Off</strong> to stop sending audio there.
+                    </li>
+                    <li>
+                      In a conversation, click the microphone beside Send. Allow
+                      microphone access and download a transcription model on
+                      the selected computer if prompted.
+                    </li>
+                    <li>Stop recording, edit the draft and click <strong>Send</strong>.</li>
+                  </ol>
+                  <p className="mt-3 text-muted leading-relaxed">
+                    If you turn on <strong>Clean up transcripts with a provider</strong>,
+                    Blackcrab sends the transcript and nearby draft text to the
+                    selected provider for editing.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="mb-2 font-medium">Listen to replies</h3>
+                  <p className="text-muted leading-relaxed">
+                    Hover over a finished reply and click its speaker to hear it once.
+                    Use the speaker beside the microphone to read new replies aloud
+                    in the open thread. The square stops playback. Switching threads
+                    turns off automatic reading. Playback uses a local system voice.
+                  </p>
+                </div>
+                <div>
+                  <h3 className="mb-2 font-medium">Get help with a Mac window</h3>
+                  <p className="text-muted leading-relaxed">
+                    On macOS 14 or later, click the menu bar waveform and choose{" "}
+                    <strong>Open Blackcrab Live</strong>. Select <strong>Find windows</strong>{" "}
+                    and choose a window without sensitive content. Leave the API key
+                    blank for preview only. For directions, enter your own OpenAI API
+                    key before clicking <strong>Start Live</strong>.
+                  </p>
+                  <p className="mt-3 text-muted leading-relaxed">
+                    Each direction sends a snapshot of the window to OpenAI and may
+                    incur charges. Turn on <strong>Read aloud</strong>, clear any
+                    draft, then enable <strong>Hands-free</strong> and confirm.
+                    Live sends speech after a pause, so nearby voices can trigger
+                    requests. The microphone pauses while Live answers. You approve
+                    each action. Choose <strong>Stop Live</strong> to end sharing.
+                  </p>
+                </div>
+              </div>
+            </DocSection>
+
+            <DocSection id="privacy-security" number="05" title="Privacy and security">
               <ul className="space-y-3 text-muted leading-relaxed list-disc pl-5">
                 <li>
-                  Local work runs through the host on your Mac. Blackcrab also
-                  provides account and hosted remote-connection services;
-                  connecting those services involves network requests.
+                  Local work runs through the host on your computer. Blackcrab
+                  uses network connections for account services and remote access.
                 </li>
                 <li>
                   Agent providers, tools and commands can send data to external
@@ -135,7 +235,7 @@ export default function DocsPage() {
               </div>
             </DocSection>
 
-            <DocSection id="troubleshooting" number="04" title="Troubleshooting">
+            <DocSection id="troubleshooting" number="06" title="Troubleshooting">
               <div className="grid grid-cols-1 gap-px bg-border rounded-xl overflow-hidden">
                 <TroubleCard
                   title="Claude Code CLI was not found"
@@ -198,10 +298,10 @@ export default function DocsPage() {
               </div>
             </DocSection>
 
-            <DocSection id="mobile" number="05" title="Blackcrab Remote for iPhone and iPad">
+            <DocSection id="mobile" number="07" title="Blackcrab Remote for iPhone and iPad">
               <p className="text-muted leading-relaxed">
                 The Blackcrab iPhone and iPad app is available on the{" "}
-                <a href="https://apps.apple.com/us/app/blackcrab/id6780360079" className="underline">App Store</a>.
+                <a href={IOS_APP_URL} className="underline">App Store</a>.
                 An Android app is coming soon.
               </p>
               <p className="mt-4 text-muted leading-relaxed">
@@ -212,7 +312,7 @@ export default function DocsPage() {
               </p>
             </DocSection>
 
-            <DocSection id="known-limitations" number="06" title="Known limitations">
+            <DocSection id="known-limitations" number="08" title="Known limitations">
               <ul className="space-y-3 text-muted leading-relaxed list-disc pl-5">
                 <li>
                   Blackcrab is pre-1.0 software. Expect behavior and packaging
@@ -225,8 +325,7 @@ export default function DocsPage() {
                 </li>
                 <li>
                   Finish active work before updating. A service upgrade can stop
-                  running agents. Conversations and settings are kept. On Mac,
-                  0.4.11 reuses the background service from 0.4.10.
+                  running agents. Conversations and settings are kept.
                 </li>
                 <li>
                   The update button in Mac versions 0.4.2 and 0.4.3 does not work.
@@ -235,8 +334,8 @@ export default function DocsPage() {
                   conversations and settings are kept.
                 </li>
                 <li>
-                  Full desktop/mobile remote parity and notifications remain
-                  under validation; this release includes no new iOS build.
+                  Desktop and mobile updates ship separately. Some features
+                  may reach one platform before the other.
                 </li>
                 <li>
                   Agent providers have their own setup, authentication and usage
@@ -264,6 +363,8 @@ export default function DocsPage() {
 const docLinks: Array<[string, string]> = [
   ["Getting started", "#getting-started"],
   ["Requirements", "#requirements"],
+  ["Crabs and subagents", "#crabs"],
+  ["Voice on desktop", "#voice"],
   ["Privacy and security", "#privacy-security"],
   ["Troubleshooting", "#troubleshooting"],
   ["Blackcrab Remote", "#mobile"],
